@@ -48,6 +48,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 26 (Semana/Día 26) | Selfish Mining educativo y detección básica | `week26/` |
 | 27 (Semana/Día 27) | Ataques Eclipse y Sybil educativos básicos | `week27/` |
 | 28 (Semana/Día 28) | Cierre avanzado: estadísticas, exportación y lecciones de producción | `week28/` |
+| 29 (Semana/Día 29) | API REST educativa básica con Express | `week29/` |
 
 ### Ejecución Node
 
@@ -80,6 +81,7 @@ cd week25 && npm init -y && npm install elliptic && node blockchain.js
 cd week26 && npm init -y && npm install elliptic && node blockchain.js
 cd week27 && npm init -y && npm install elliptic && node blockchain.js
 cd week28 && npm init -y && npm install elliptic && node blockchain.js
+cd week29 && npm init -y && npm install elliptic express && node blockchain.js
 ```
 
 **Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Cada día a las 16:00 se añade la siguiente práctica.
@@ -114,4 +116,5 @@ cd week28 && npm init -y && npm install elliptic && node blockchain.js
 - [x] Semana/Día 26: Selfish Mining educativo y detección básica
 - [x] Semana/Día 27: Ataques Eclipse y Sybil educativos básicos
 - [x] Semana/Día 28: Cierre avanzado (estadísticas, exportación y lecciones de producción)
-- [ ] Semana/Día 29+: Laboratorio completado (temas avanzados opcionales o fin)
+- [x] Semana/Día 29: API REST educativa básica con Express
+- [ ] Semana/Día 30+: Laboratorio completado (temas avanzados opcionales o fin)
