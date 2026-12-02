@@ -50,6 +50,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 28 (Semana/Día 28) | Cierre avanzado: estadísticas, exportación y lecciones de producción | `week28/` |
 | 29 (Semana/Día 29) | API REST educativa básica con Express | `week29/` |
 | 30 (Semana/Día 30) | Frontend educativo simple (HTML + vanilla JS) | `week30/` |
+| 31 (Semana/Día 31) | Actualizaciones en tiempo real con WebSockets educativos | `week31/` |
 
 ### Ejecución Node
 
@@ -84,6 +85,7 @@ cd week27 && npm init -y && npm install elliptic && node blockchain.js
 cd week28 && npm init -y && npm install elliptic && node blockchain.js
 cd week29 && npm init -y && npm install elliptic express && node blockchain.js
 cd week30 && npm init -y && npm install elliptic express && node blockchain.js
+cd week31 && npm init -y && npm install elliptic express ws && node blockchain.js
 ```
 
 **Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Cada día a las 16:00 se añade la siguiente práctica.
@@ -120,4 +122,5 @@ cd week30 && npm init -y && npm install elliptic express && node blockchain.js
 - [x] Semana/Día 28: Cierre avanzado (estadísticas, exportación y lecciones de producción)
 - [x] Semana/Día 29: API REST educativa básica con Express
 - [x] Semana/Día 30: Frontend educativo simple (HTML + vanilla JS)
-- [ ] Semana/Día 31+: Laboratorio base completado (temas avanzados opcionales o fin)
+- [x] Semana/Día 31: Actualizaciones en tiempo real con WebSockets educativos
+- [ ] Semana/Día 32+: Temas avanzados opcionales o fin del laboratorio
