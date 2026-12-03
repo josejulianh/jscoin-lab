@@ -1,1 +1,177 @@
-WEEK32_HTML_HERE
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>JScoin Lab - Auth Educativa (Prototipo)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #38bdf8; }
+    .warning { background: #7f1d1d; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; }
+    .card { background: #1e293b; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    button { background: #0ea5e9; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0284c7; }
+    input, select { padding: 0.4rem; margin: 0.2rem; border-radius: 4px; border: 1px solid #475569; background: #334155; color: white; }
+    pre { background: #020617; padding: 0.75rem; overflow: auto; border-radius: 4px; font-size: 0.85rem; }
+    .wallets { font-family: monospace; font-size: 0.8rem; }
+    .token { word-break: break-all; font-size: 0.75rem; background: #020617; padding: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>JScoin Lab — Práctica 32: Auth Educativa</h1>
+  <div class="warning">
+    <strong>PROTOTIPO EDUCATIVO.</strong> No apto para producción. No uses con dinero real.
+  </div>
+
+  <div class="card">
+    <h2>Login educativo</h2>
+    <input id="loginAddr" placeholder="Dirección (wallet)" style="width: 60%;">
+    <button onclick="login()">Obtener token</button>
+    <div id="tokenResult" class="token"></div>
+  </div>
+
+  <div class="card">
+    <h2>Estadísticas</h2>
+    <div id="stats">Cargando...</div>
+  </div>
+
+  <div class="card">
+    <h2>Wallets de demo</h2>
+    <div id="wallets" class="wallets">Cargando...</div>
+  </div>
+
+  <div class="card">
+    <h2>Consultar balance</h2>
+    <input id="balanceAddr" placeholder="Dirección" style="width: 60%;">
+    <button onclick="getBalance()">Consultar</button>
+    <div id="balanceResult"></div>
+  </div>
+
+  <div class="card">
+    <h2>Nueva transacción (requiere token)</h2>
+    <input id="txFrom" placeholder="From" style="width: 45%;">
+    <input id="txTo" placeholder="To" style="width: 45%;"><br>
+    <input id="txAmount" type="number" placeholder="Amount" value="10">
+    <button onclick="sendTx()">Enviar al mempool</button>
+    <div id="txResult"></div>
+  </div>
+
+  <div class="card">
+    <h2>Minar bloque (requiere token)</h2>
+    <input id="minerAddr" placeholder="Dirección del minero" style="width: 70%;">
+    <button onclick="mine()">Minar</button>
+    <div id="mineResult"></div>
+  </div>
+
+  <div class="card">
+    <h2>Mempool</h2>
+    <pre id="mempool">Cargando...</pre>
+  </div>
+
+  <div class="card">
+    <h2>Cadena (últimos bloques)</h2>
+    <pre id="chain">Cargando...</pre>
+  </div>
+
+  <script>
+    const API = '';
+    let token = localStorage.getItem('jscoin_token') || '';
+
+    async function login() {
+      const address = document.getElementById('loginAddr').value.trim();
+      if (!address) return;
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address })
+      });
+      const data = await res.json();
+      if (data.token) {
+        token = data.token;
+        localStorage.setItem('jscoin_token', token);
+        document.getElementById('tokenResult').textContent = 'Token: ' + token.substring(0, 40) + '...';
+      } else {
+        document.getElementById('tokenResult').textContent = JSON.stringify(data);
+      }
+    }
+
+    function authHeaders() {
+      return token ? { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token } : { 'Content-Type': 'application/json' };
+    }
+
+    async function loadInfo() {
+      const res = await fetch('/api/info');
+      const data = await res.json();
+      document.getElementById('wallets').innerHTML = 
+        `<div>Miner: ${data.wallets.miner}</div>
+         <div>Alice: ${data.wallets.alice}</div>
+         <div>Bob: ${data.wallets.bob}</div>`;
+      document.getElementById('minerAddr').value = data.wallets.miner;
+      document.getElementById('txFrom').value = data.wallets.alice;
+      document.getElementById('txTo').value = data.wallets.bob;
+      document.getElementById('loginAddr').value = data.wallets.alice;
+    }
+
+    async function loadStats() {
+      const res = await fetch('/stats');
+      const s = await res.json();
+      document.getElementById('stats').innerHTML = 
+        `Bloques: <b>${s.blocks}</b> | Txs: <b>${s.transactions}</b> | Pendientes: <b>${s.pending}</b> | Dificultad: <b>${s.difficulty}</b> | Válida: <b>${s.chainValid ? 'Sí' : 'No'}</b>`;
+    }
+
+    async function loadMempool() {
+      const res = await fetch('/mempool');
+      const m = await res.json();
+      document.getElementById('mempool').textContent = JSON.stringify(m, null, 2);
+    }
+
+    async function loadChain() {
+      const res = await fetch('/chain');
+      const chain = await res.json();
+      const recent = chain.slice(-5).reverse();
+      document.getElementById('chain').textContent = JSON.stringify(recent, null, 2);
+    }
+
+    async function getBalance() {
+      const addr = document.getElementById('balanceAddr').value.trim();
+      if (!addr) return;
+      const res = await fetch(`/balance/${addr}`);
+      const data = await res.json();
+      document.getElementById('balanceResult').textContent = `Balance: ${data.balance}`;
+    }
+
+    async function sendTx() {
+      const from = document.getElementById('txFrom').value.trim();
+      const to = document.getElementById('txTo').value.trim();
+      const amount = document.getElementById('txAmount').value;
+      const res = await fetch('/transaction', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ from, to, amount: Number(amount) })
+      });
+      const data = await res.json();
+      document.getElementById('txResult').textContent = JSON.stringify(data);
+      refresh();
+    }
+
+    async function mine() {
+      const address = document.getElementById('minerAddr').value.trim();
+      const res = await fetch('/mine', {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({ address })
+      });
+      const data = await res.json();
+      document.getElementById('mineResult').textContent = JSON.stringify(data);
+      refresh();
+    }
+
+    async function refresh() {
+      await Promise.all([loadStats(), loadMempool(), loadChain()]);
+    }
+
+    loadInfo();
+    refresh();
+    setInterval(refresh, 4000);
+  </script>
+</body>
+</html>
