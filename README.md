@@ -54,6 +54,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 32 (Semana/Día 32) | Autenticación educativa básica con tokens | `week32/` |
 | 33 (Semana/Día 33) | Rate Limiting educativo y protección básica de la API | `week33/` |
 | 34 (Semana/Día 34) | Validación de entradas, middleware de errores y logging educativo | `week34/` |
+| 35 (Semana/Día 35) | Cierre del laboratorio: Exportación de datos, métricas finales y checklist educativo | `week35/` |
 
 ### Ejecución Node
 
@@ -92,9 +93,10 @@ cd week31 && npm init -y && npm install elliptic express ws && node blockchain.j
 cd week32 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week33 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week34 && npm init -y && npm install elliptic express ws && node blockchain.js
+cd week35 && npm init -y && npm install elliptic express ws && node blockchain.js
 ```
 
-**Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Cada día a las 16:00 se añade la siguiente práctica.
+**Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35.
 
 ## Progreso
 
@@ -132,4 +134,4 @@ cd week34 && npm init -y && npm install elliptic express ws && node blockchain.j
 - [x] Semana/Día 32: Autenticación educativa básica con tokens
 - [x] Semana/Día 33: Rate Limiting educativo y protección básica de la API
 - [x] Semana/Día 34: Validación de entradas, middleware de errores y logging educativo
-- [ ] Semana/Día 35+: Temas avanzados opcionales o fin del laboratorio
+- [x] Semana/Día 35: Cierre del laboratorio - Exportación, métricas y checklist educativo
