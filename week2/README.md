@@ -37,7 +37,7 @@ Puedes cambiar la variable `difficulty` (2 = rápido, 3 = medio, 4 = lento).
 
 ### Resultados esperados (verificables)
 
-- Cada bloque se mina y muestra su hash, nonce y tiempo.
+- Cada bloque se mina y muestra su hash, nonce, hashes calculados y tiempo.
 - La cadena es válida al final (`isChainValid() === true`).
 - Tras alterar los datos de un bloque, `isChainValid()` devuelve `false`.
 - El hash de cada bloque minado empieza por el número de ceros de la dificultad.
