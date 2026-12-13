@@ -4,10 +4,10 @@
 
 ### Teoría
 
-Después de los fundamentos (bloques y cadena de la Semana 1), el siguiente paso es hacer costoso añadir un bloque. En Bitcoin un minero debe resolver un rompecabezas computacional:
+Después de los fundamentos de la Semana 1 (bloques, hashes y cadena), el siguiente paso es hacer **costoso** añadir un bloque. En Bitcoin un minero debe resolver un rompecabezas computacional:
 
 1. Se añade un campo `nonce` (número que se incrementa).
-2. Se calcula el hash del bloque (incluyendo el nonce, datos, previousHash, etc.).
+2. Se calcula el hash del bloque (incluyendo index, previousHash, timestamp, data y nonce).
 3. El hash debe empezar por un número determinado de ceros (la **dificultad**).
 4. Si no cumple, se incrementa el nonce y se vuelve a calcular hasta encontrar uno válido.
 
@@ -15,9 +15,10 @@ Esto hace que:
 - Añadir un bloque cueste tiempo/energía (computación).
 - Alterar un bloque antiguo requiera re-minar ese bloque y todos los posteriores (muy costoso).
 
-**Importante — Prototipo educativo vs. producción:**
+**Importante — Prototipo educativo vs. sistemas aptos para producción:**
 
-Este código es un **prototipo educativo extremadamente simplificado**.  
+Este código es un **prototipo educativo extremadamente simplificado**.
+
 **NO** es apto para producción. Carece de:
 - SHA-256 doble, dificultad adaptativa real, árboles de Merkle
 - Firmas ECDSA / criptografía de clave pública
@@ -25,7 +26,7 @@ Este código es un **prototipo educativo extremadamente simplificado**.
 - Validaciones de transacciones, UTXO, protección contra double-spending real
 - Seguridad de nivel producción
 
-Solo sirve para entender el concepto de PoW de forma interactiva.
+Solo sirve para entender el concepto de PoW de forma interactiva y verificable.
 
 ### Cómo ejecutar
 
@@ -46,7 +47,7 @@ Puedes cambiar la variable `difficulty` (2 = rápido, 3 = medio, 4 = lento).
 
 1. Ejecuta el código con dificultad 2 y 3. Anota el tiempo aproximado de cada bloque.
 2. Modifica el código para que muestre cuántos hashes se calcularon (cuenta de nonces intentados).
-3. Añade un método `getBalance(address)` que recorra la cadena y calcule el saldo (simplificado, sin firmas).
+3. Añade o usa el método `getBalance(address)` que recorre la cadena y calcula el saldo (simplificado, sin firmas).
 4. Intenta alterar un bloque y luego re-mínalo. Observa que la cadena vuelve a ser válida solo después de re-minar.
 5. (Extra) Implementa dificultad adaptativa simple: si el bloque se minó muy rápido, sube la dificultad para el siguiente.
 
