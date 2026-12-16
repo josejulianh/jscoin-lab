@@ -56,6 +56,8 @@ https://josejulianh.github.io/jscoin-lab/
 | 34 (Semana/Día 34) | Validación de entradas, middleware de errores y logging educativo | `week34/` |
 | 35 (Semana/Día 35) | Cierre del laboratorio: Exportación de datos, métricas finales y checklist educativo | `week35/` |
 | 36 (Semana/Día 36) | Oráculos educativos básicos (opcional avanzado) | `week36/` |
+| 37 (Semana/Día 37) | Sharding educativo básico (opcional avanzado) | `week37/` |
+| 38 (Semana/Día 38) | Privacidad educativa básica: ZK preimagen (opcional avanzado) | `week38/` |
 
 ### Ejecución Node
 
@@ -96,9 +98,11 @@ cd week33 && npm init -y && npm install elliptic express ws && node blockchain.j
 cd week34 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week35 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week36 && npm init -y && npm install elliptic express ws && node blockchain.js
+cd week37 && npm init -y && npm install elliptic express ws && node blockchain.js
+cd week38 && npm init -y && node blockchain.js
 ```
 
-**Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35. Práctica 36 es un tema opcional avanzado.
+**Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35. Las prácticas 36+ son temas opcionales avanzados.
 
 ## Progreso
 
@@ -138,3 +142,5 @@ cd week36 && npm init -y && npm install elliptic express ws && node blockchain.j
 - [x] Semana/Día 34: Validación de entradas, middleware de errores y logging educativo
 - [x] Semana/Día 35: Cierre del laboratorio - Exportación, métricas y checklist educativo
 - [x] Semana/Día 36: Oráculos educativos básicos (opcional avanzado)
+- [x] Semana/Día 37: Sharding educativo básico (opcional avanzado)
+- [x] Semana/Día 38: Privacidad educativa básica: ZK preimagen (opcional avanzado)
