@@ -58,6 +58,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 36 (Semana/Día 36) | Oráculos educativos básicos (opcional avanzado) | `week36/` |
 | 37 (Semana/Día 37) | Sharding educativo básico (opcional avanzado) | `week37/` |
 | 38 (Semana/Día 38) | Privacidad educativa básica: ZK preimagen (opcional avanzado) | `week38/` |
+| 39 (Semana/Día 39) | Testing educativo: pruebas unitarias con assert nativo | `week39/` |
 
 ### Ejecución Node
 
@@ -100,6 +101,7 @@ cd week35 && npm init -y && npm install elliptic express ws && node blockchain.j
 cd week36 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week37 && npm init -y && npm install elliptic express ws && node blockchain.js
 cd week38 && npm init -y && node blockchain.js
+cd week39 && npm init -y && node blockchain.js
 ```
 
 **Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35. Las prácticas 36+ son temas opcionales avanzados.
@@ -144,3 +146,4 @@ cd week38 && npm init -y && node blockchain.js
 - [x] Semana/Día 36: Oráculos educativos básicos (opcional avanzado)
 - [x] Semana/Día 37: Sharding educativo básico (opcional avanzado)
 - [x] Semana/Día 38: Privacidad educativa básica: ZK preimagen (opcional avanzado)
+- [x] Semana/Día 39: Testing educativo con assert nativo (opcional avanzado)
