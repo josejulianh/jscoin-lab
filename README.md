@@ -61,6 +61,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 39 (Semana/Día 39) | Testing educativo: pruebas unitarias con assert nativo | `week39/` |
 | 40 (Semana/Día 40) | Automatización educativa de pruebas con node:test | `week40/` |
 | 41 (Semana/Día 41) | Wallet educativa básica: claves, firmas y verificación | `week41/` |
+| 42 (Semana/Día 42) | Persistencia educativa de wallets y historial | `week42/` |
 
 ### Ejecución Node
 
@@ -107,6 +108,7 @@ cd week39 && npm init -y && node blockchain.js
 cd week40 && npm init -y && node blockchain.js
 cd week40 && node --test blockchain.js
 cd week41 && npm init -y && npm install elliptic && node blockchain.js
+cd week42 && npm init -y && npm install elliptic && node blockchain.js
 ```
 
 **Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35. Las prácticas 36+ son temas opcionales avanzados.
@@ -154,3 +156,4 @@ cd week41 && npm init -y && npm install elliptic && node blockchain.js
 - [x] Semana/Día 39: Testing educativo con assert nativo (opcional avanzado)
 - [x] Semana/Día 40: Automatización educativa de pruebas con node:test (opcional avanzado)
 - [x] Semana/Día 41: Wallet educativa básica: claves, firmas y verificación
+- [x] Semana/Día 42: Persistencia educativa de wallets y historial
