@@ -63,6 +63,7 @@ https://josejulianh.github.io/jscoin-lab/
 | 41 (Semana/Día 41) | Wallet educativa básica: claves, firmas y verificación | `week41/` |
 | 42 (Semana/Día 42) | Persistencia educativa de wallets y historial | `week42/` |
 | 43 (Semana/Día 43) | CLI educativo interactivo para gestión de wallets | `week43/` |
+| 44 (Semana/Día 44) | Exportación e importación de la cadena completa | `week44/` |
 
 ### Ejecución Node
 
@@ -111,6 +112,7 @@ cd week40 && node --test blockchain.js
 cd week41 && npm init -y && npm install elliptic && node blockchain.js
 cd week42 && npm init -y && npm install elliptic && node blockchain.js
 cd week43 && npm init -y && npm install elliptic && node blockchain.js
+cd week44 && npm init -y && npm install elliptic && node blockchain.js
 ```
 
 **Importante**: Todo es un prototipo educativo. No tiene red P2P real, consenso de producción ni seguridad de nivel producción. Laboratorio progresivo finalizado en la práctica 35. Las prácticas 36+ son temas opcionales avanzados.
@@ -160,3 +162,4 @@ cd week43 && npm init -y && npm install elliptic && node blockchain.js
 - [x] Semana/Día 41: Wallet educativa básica: claves, firmas y verificación
 - [x] Semana/Día 42: Persistencia educativa de wallets y historial
 - [x] Semana/Día 43: CLI educativo interactivo para gestión de wallets
+- [x] Semana/Día 44: Exportación e importación de la cadena completa
